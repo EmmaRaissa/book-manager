@@ -54,7 +54,6 @@ export default function Home() {
   // section "Ma bibliothèque" et à savoir quels résultats de recherche sont
   // déjà ajoutés (cf. addedIds plus bas).
   const loadLibrary = useCallback(async () => {
-    setLibraryStatus("loading");
     const { data, error } = await supabase
       .from("books")
       .select("*")
@@ -72,6 +71,10 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    // loadLibrary ne fait de la synchronisation avec Supabase (chargement au
+    // montage), pas une cascade de rendus : la règle ne distingue pas les
+    // setState après un `await` de ceux vraiment synchrones dans l'effet.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadLibrary();
   }, [loadLibrary]);
 
