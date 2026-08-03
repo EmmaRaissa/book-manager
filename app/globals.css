@@ -172,6 +172,39 @@ body {
   color: var(--color-text);
 }
 
+.book-card__add {
+  margin-top: auto;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  background-color: transparent;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.book-card__add:hover:not(:disabled) {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.book-card__add:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.book-card__add:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.book-card__add-error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-error);
+}
+
 /* Mobile (375px et moins) */
 @media (max-width: 480px) {
   .page {

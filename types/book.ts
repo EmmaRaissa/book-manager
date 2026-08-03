@@ -12,18 +12,28 @@ export interface BookSearchResult {
   coverUrl: string | null;
 }
 
-// Livre persistant dans public.books (Supabase). `author` est une colonne texte unique :
-// on joint BookSearchResult.authors au moment de l'ajout à la bibliothèque.
+// Livre persistant dans public.books (Supabase). Champs en snake_case car supabase-js
+// renvoie directement les noms de colonnes, sans transformation : cette forme peut être
+// assignée telle quelle depuis une réponse Supabase (data as LibraryBook), sans mapping.
+// `author` est une colonne texte unique : on joint BookSearchResult.authors au moment
+// de l'ajout à la bibliothèque.
 export interface LibraryBook {
   id: string;
-  googleBookId: string | null;
+  google_book_id: string | null;
   title: string;
   author: string | null;
   description: string | null;
-  coverUrl: string | null;
+  cover_url: string | null;
   status: BookStatus;
-  isFavorite: boolean;
-  personalNote: string | null;
-  createdAt: string;
-  updatedAt: string;
+  is_favorite: boolean;
+  personal_note: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+// Champs modifiables d'un livre déjà en bibliothèque (statut, favori, note).
+export interface BookUpdate {
+  status?: BookStatus;
+  is_favorite?: boolean;
+  personal_note?: string | null;
 }

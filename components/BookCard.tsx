@@ -1,7 +1,12 @@
 import type { BookSearchResult } from "@/types/book";
 
+export type AddState = "idle" | "adding" | "added" | "error";
+
 interface BookCardProps {
   book: BookSearchResult;
+  addState: AddState;
+  addErrorMessage: string | null;
+  onAdd: (book: BookSearchResult) => void;
 }
 
 const DESCRIPTION_MAX_LENGTH = 200;
@@ -18,11 +23,23 @@ function truncateDescription(description: string | null): string | null {
   return `${description.slice(0, DESCRIPTION_MAX_LENGTH).trimEnd()}…`;
 }
 
+const ADD_BUTTON_LABEL: Record<AddState, string> = {
+  idle: "Ajouter à ma bibliothèque",
+  adding: "Ajout…",
+  added: "Ajouté ✓",
+  error: "Réessayer",
+};
+
 /**
  * Carte d'un résultat de recherche Google Books.
  * Rendue en <li> car toujours utilisée dans le <ul> fourni par BookList.
  */
-export function BookCard({ book }: BookCardProps) {
+export function BookCard({
+  book,
+  addState,
+  addErrorMessage,
+  onAdd,
+}: BookCardProps) {
   const authorLabel =
     book.authors.length > 0 ? book.authors.join(", ") : "Auteur inconnu";
   const description = truncateDescription(book.description);
@@ -49,6 +66,24 @@ export function BookCard({ book }: BookCardProps) {
           <p className="book-card__date">{book.publishedDate}</p>
         )}
         {description && <p className="book-card__description">{description}</p>}
+
+        {/* aria-label explicite : le libellé du bouton seul ("Ajouter à ma
+            bibliothèque") est identique sur chaque carte, insuffisant pour
+            distinguer les livres en navigation par lecteur d'écran. */}
+        <button
+          type="button"
+          className="book-card__add"
+          onClick={() => onAdd(book)}
+          disabled={addState === "adding" || addState === "added"}
+          aria-label={`${ADD_BUTTON_LABEL[addState]} : ${book.title}`}
+        >
+          {ADD_BUTTON_LABEL[addState]}
+        </button>
+        {addState === "error" && addErrorMessage && (
+          <p className="book-card__add-error" role="alert">
+            {addErrorMessage}
+          </p>
+        )}
       </div>
     </li>
   );
