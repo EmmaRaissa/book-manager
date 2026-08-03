@@ -1,0 +1,188 @@
+:root {
+  --color-bg: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-border: #e2e2df;
+  --color-text: #1a1a1a;
+  --color-text-muted: #5f5f5c;
+  --color-primary: #1f6f54;
+  --color-primary-hover: #17543f;
+  --color-error: #b3261e;
+  --color-error-bg: #fdecea;
+  --radius: 8px;
+  --spacing-1: 0.5rem;
+  --spacing-2: 1rem;
+  --spacing-3: 1.5rem;
+  --spacing-4: 2rem;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--spacing-4) var(--spacing-2);
+}
+
+.page h1 {
+  margin-bottom: var(--spacing-1);
+}
+
+.page__intro {
+  color: var(--color-text-muted);
+  margin-top: 0;
+  margin-bottom: var(--spacing-3);
+}
+
+/* Formulaire de recherche */
+.book-search-form {
+  margin-bottom: var(--spacing-3);
+}
+
+.book-search-form__label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--spacing-1);
+}
+
+.book-search-form__controls {
+  display: flex;
+  gap: var(--spacing-1);
+  flex-wrap: wrap;
+}
+
+.book-search-form__input {
+  flex: 1 1 240px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.book-search-form__input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.book-search-form__submit {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.book-search-form__submit:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.book-search-form__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.book-search-form__submit:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* États de la liste (chargement / erreur / vide) */
+.book-list__status {
+  padding: var(--spacing-2);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.book-list__status--error {
+  background-color: var(--color-error-bg);
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.book-list__results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--spacing-2);
+}
+
+/* Carte livre */
+.book-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.book-card__cover {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background-color: var(--color-bg);
+}
+
+.book-card__content {
+  padding: var(--spacing-2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.book-card__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.book-card__author {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.book-card__date {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.book-card__description {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+/* Mobile (375px et moins) */
+@media (max-width: 480px) {
+  .page {
+    padding: var(--spacing-2);
+  }
+
+  .book-search-form__controls {
+    flex-direction: column;
+  }
+
+  .book-search-form__submit {
+    width: 100%;
+  }
+}
