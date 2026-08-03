@@ -16,6 +16,10 @@ interface BookSearchFormProps {
 export function BookSearchForm({ onSearch, isLoading }: BookSearchFormProps) {
   const [query, setQuery] = useState("");
 
+  /**
+   * Empêche le rechargement natif du formulaire et ignore une soumission
+   * vide (garde-fou en plus de `required`/`minLength` sur le champ).
+   */
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmed = query.trim();

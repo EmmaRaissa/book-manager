@@ -3,8 +3,11 @@ interface BookCoverProps {
   title: string;
 }
 
-// Couverture partagée entre BookCard (recherche) et LibraryBookCard (bibliothèque),
-// avec un placeholder visuel quand Google Books ne fournit pas d'image.
+/**
+ * Couverture partagée entre BookCard (recherche) et LibraryBookCard
+ * (bibliothèque), avec un placeholder visuel quand Google Books ne fournit
+ * pas d'image.
+ */
 export function BookCover({ src, title }: BookCoverProps) {
   if (!src) {
     return (

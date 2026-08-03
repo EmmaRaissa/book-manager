@@ -39,6 +39,11 @@ export function LibraryBookCard({
   const [draftNote, setDraftNote] = useState(book.personal_note ?? "");
   const isBusy = actionState === "saving" || actionState === "deleting";
 
+  /**
+   * Envoie le statut/note en brouillon à Supabase (via onUpdate) et referme
+   * le panneau d'édition. Le texte vide est normalisé en `null` pour rester
+   * cohérent avec la colonne `personal_note` nullable.
+   */
   function handleSave() {
     onUpdate(book.id, {
       status: draftStatus,
@@ -47,6 +52,7 @@ export function LibraryBookCard({
     setEditing(false);
   }
 
+  /** Abandonne l'édition en cours et restaure les valeurs actuelles du livre. */
   function handleCancel() {
     setDraftStatus(book.status);
     setDraftNote(book.personal_note ?? "");
