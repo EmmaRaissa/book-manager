@@ -44,6 +44,11 @@ body {
   margin-bottom: var(--spacing-3);
 }
 
+.page__section-title {
+  margin-top: var(--spacing-4);
+  margin-bottom: var(--spacing-2);
+}
+
 /* Formulaire de recherche */
 .book-search-form {
   margin-bottom: var(--spacing-3);
@@ -135,7 +140,7 @@ body {
   overflow: hidden;
 }
 
-.book-card__cover {
+.book-cover {
   width: 100%;
   height: 220px;
   object-fit: cover;
@@ -203,6 +208,205 @@ body {
   margin: 0;
   font-size: 0.85rem;
   color: var(--color-error);
+}
+
+/* Filtres de la bibliothèque */
+.library__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-1);
+  margin-bottom: var(--spacing-2);
+}
+
+.library__filter {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.library__filter--active {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.library__filter:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Carte bibliothèque */
+.library-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.library-card__content {
+  padding: var(--spacing-2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.library-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-1);
+}
+
+.library-card__status {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+}
+
+.library-card__status--reading {
+  background-color: #fff3cd;
+  color: #8a6d00;
+}
+
+.library-card__status--finished {
+  background-color: #e3f3ea;
+  color: var(--color-primary-hover);
+}
+
+.library-card__title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.library-card__author {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.library-card__favorite {
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+
+.library-card__favorite--active {
+  color: #c2185b;
+}
+
+.library-card__favorite:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.library-card__favorite:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.library-card__note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.library-card__edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.library-card__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.library-card__field select,
+.library-card__field textarea {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  resize: vertical;
+}
+
+.library-card__error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-error);
+}
+
+.library-card__actions {
+  display: flex;
+  gap: var(--spacing-1);
+  margin-top: auto;
+}
+
+.library-card__edit-toggle,
+.library-card__delete,
+.library-card__save,
+.library-card__cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.library-card__edit-toggle,
+.library-card__cancel {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.library-card__save {
+  border: none;
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.library-card__delete {
+  border: 1px solid var(--color-error);
+  background-color: transparent;
+  color: var(--color-error);
+}
+
+.library-card__edit-toggle:disabled,
+.library-card__delete:disabled,
+.library-card__save:disabled,
+.library-card__cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* Mobile (375px et moins) */

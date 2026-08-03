@@ -1,4 +1,5 @@
 import type { BookSearchResult } from "@/types/book";
+import { BookCover } from "./BookCover";
 
 export type AddState = "idle" | "adding" | "added" | "error";
 
@@ -46,19 +47,7 @@ export function BookCard({
 
   return (
     <li className="book-card">
-      {book.coverUrl ? (
-        <img
-          src={book.coverUrl}
-          alt={`Couverture de ${book.title}`}
-          className="book-card__cover"
-          loading="lazy"
-        />
-      ) : (
-        <div
-          className="book-card__cover book-card__cover--placeholder"
-          aria-hidden="true"
-        />
-      )}
+      <BookCover src={book.coverUrl} title={book.title} />
       <div className="book-card__content">
         <h3 className="book-card__title">{book.title}</h3>
         <p className="book-card__author">{authorLabel}</p>

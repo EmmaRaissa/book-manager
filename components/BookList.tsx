@@ -1,34 +1,32 @@
-import type { BookSearchResult } from "@/types/book";
-import { BookCard, type AddState } from "./BookCard";
+import type { ReactNode } from "react";
 
-export type SearchStatus = "idle" | "loading" | "error" | "success";
+export type ListStatus = "idle" | "loading" | "error" | "success";
 
-interface BookListProps {
-  status: SearchStatus;
+interface BookListProps<T> {
+  status: ListStatus;
   errorMessage: string | null;
-  books: BookSearchResult[];
-  addStates: Record<string, AddState>;
-  addErrorMessages: Record<string, string>;
-  onAdd: (book: BookSearchResult) => void;
+  items: T[];
+  emptyMessage: string;
+  renderItem: (item: T) => ReactNode;
 }
 
 /**
- * Affiche le résultat de la recherche selon son état (chargement, erreur,
- * liste vide, liste de résultats). Porte la région aria-live qui annonce
- * ces changements aux lecteurs d'écran.
+ * Liste générique pilotée par état (chargement/erreur/vide/succès), partagée
+ * entre les résultats de recherche et la bibliothèque : seul le rendu de
+ * chaque élément diffère (BookCard vs LibraryBookCard), la mécanique d'état
+ * et la région aria-live restent communes.
  */
-export function BookList({
+export function BookList<T>({
   status,
   errorMessage,
-  books,
-  addStates,
-  addErrorMessages,
-  onAdd,
-}: BookListProps) {
+  items,
+  emptyMessage,
+  renderItem,
+}: BookListProps<T>) {
   return (
     <div className="book-list" aria-live="polite">
       {status === "loading" && (
-        <p className="book-list__status">Recherche en cours…</p>
+        <p className="book-list__status">Chargement…</p>
       )}
 
       {status === "error" && (
@@ -37,24 +35,12 @@ export function BookList({
         </p>
       )}
 
-      {status === "success" && books.length === 0 && (
-        <p className="book-list__status">
-          Aucun résultat pour cette recherche.
-        </p>
+      {status === "success" && items.length === 0 && (
+        <p className="book-list__status">{emptyMessage}</p>
       )}
 
-      {status === "success" && books.length > 0 && (
-        <ul className="book-list__results">
-          {books.map((book) => (
-            <BookCard
-              key={book.googleBookId}
-              book={book}
-              addState={addStates[book.googleBookId] ?? "idle"}
-              addErrorMessage={addErrorMessages[book.googleBookId] ?? null}
-              onAdd={onAdd}
-            />
-          ))}
-        </ul>
+      {status === "success" && items.length > 0 && (
+        <ul className="book-list__results">{items.map(renderItem)}</ul>
       )}
     </div>
   );
