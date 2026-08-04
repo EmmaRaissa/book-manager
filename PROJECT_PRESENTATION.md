@@ -1,4 +1,4 @@
-# Présentation du projet — Shelfspace
+﻿# Présentation du projet — Shelfspace
 
 ## Problème
 Les lecteurs peuvent découvrir des livres sur plusieurs plateformes, mais ont besoin d’un espace simple pour organiser les ouvrages qu’ils souhaitent lire, suivent actuellement ou ont terminés.
